@@ -80,34 +80,34 @@
         ℹ️ <b>ID 복사 가이드:</b> 디스코드 내 사용자 설정 페이지로 이동 - 좌측에 위치한 메뉴 중 하단에 있는 개발자 탭 클릭 - 개발자 모드를 체크한 뒤 각 채널, 메시지, 역할을 우클릭하여 ID를 복사 및 붙여넣기 해 주세요. 이후 봇 생성을 위한 과정은 <a href="https://docs.google.com/document/d/1m5iMctYcsASR3bwHiWmPhzkN5dWYZDA7FWNucax8IpE/edit?usp=sharing" target="_blank">세팅 가이드 문서</a>를 참조해 주세요.
     </div>
     
-    <div class="form-group">
+<div class="form-group">
         <label for="colorPicker">🎨 1. 임베드 컬러</label>
         <input type="color" id="colorPicker" value="#6243cc" oninput="generateCode()">
     </div>
 
     <div class="form-group">
         <label for="serverID">🏢 2. 디스코드 서버 ID</label>
-        <input type="text" id="serverID" value="1438943590394101863" oninput="generateCode()">
+        <input type="text" id="serverID" placeholder="예: 472918503928174958" oninput="generateCode()">
     </div>
 
     <div class="form-group">
         <label for="channelID">📢 3. 뱅온 알림 채널 ID</label>
-        <input type="text" id="channelID" value="1188352218068430928" oninput="generateCode()">
+        <input type="text" id="channelID" placeholder="예: 839105748291048572" oninput="generateCode()">
     </div>
 
     <div class="form-group">
         <label for="messageID">🔔 4. 역할 부여용 공지 메시지 ID</label>
-        <input type="text" id="messageID" value="1501995312925901052" oninput="generateCode()">
+        <input type="text" id="messageID" placeholder="예: 928401746392018473" oninput="generateCode()">
     </div>
 
     <div class="form-group">
         <label for="roleID">👑 5. 자동으로 부여할 역할 ID</label>
-        <input type="text" id="roleID" value="275813801792634880" oninput="generateCode()">
+        <input type="text" id="roleID" placeholder="예: 582910485729104857" oninput="generateCode()">
     </div>
 
     <div class="form-group">
         <label for="streamerID">📺 6. 치지직 개인 UID</label>
-        <input type="text" id="streamerID" value="f8acbd3934d616b54c3ae1b85556049c" oninput="generateCode()">
+        <input type="text" id="streamerID" placeholder="예: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6" oninput="generateCode()">
     </div>
 
     <div class="output-box">
@@ -119,12 +119,11 @@
 
 <script>
 function generateCode() {
-    const hexColor = document.getElementById('colorPicker').value.replace('#', '0x');
-    const serverID = document.getElementById('serverID').value || '0';
-    const channelID = document.getElementById('channelID').value || '0';
-    const messageID = document.getElementById('messageID').value || '0';
-    const roleID = document.getElementById('roleID').value || '0';
-    const streamerID = document.getElementById('streamerID').value || '스트리머_ID';
+const serverID = document.getElementById('serverID').value || '0';
+const channelID = document.getElementById('channelID').value || '0';
+const messageID = document.getElementById('messageID').value || '0';
+const roleID = document.getElementById('roleID').value || '0';
+const streamerID = document.getElementById('streamerID').value || '스트리머_ID';
 
     const codeTemplate = `import discord
 from discord.ext import commands, tasks
