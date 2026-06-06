@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>치지직 알림 봇 코드 제너레이터 🎮</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1a1b26; color: #a9b1d6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #24283b; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        
+        h1 { color: #ffffff; text-align: center; margin-bottom: 10px; }
+        
+        /* 💛 가이드 박스 스타일 */
+        .info-guide { 
+            background: #1f2335; 
+            border-left: 4px solid #e0af68; 
+            padding: 12px 15px; 
+            border-radius: 0 6px 6px 0; 
+            font-size: 14px; 
+            line-height: 1.6; 
+            color: #c0caf5; 
+            margin-bottom: 30px; 
+        }
+        
+        /* 🔗 가이드 내 하이퍼링크(링크) 스타일 커스텀 */
+        .info-guide a {
+            color: #ff9e64; /* 눈에 잘 띄는 오렌지 옐로우 */
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px dashed #ff9e64;
+            transition: color 0.2s ease;
+        }
+        .info-guide a:hover {
+            color: #e0af68; /* 호버 시 연한 노란색으로 변경 */
+            border-bottom: 1px solid #e0af68;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #bb9af3; }
+        input[type="text"], input[type="color"] { width: 100%; padding: 10px; box-sizing: border-box; background: #1f2335; border: 1px solid #414868; border-radius: 6px; color: #c0caf5; font-size: 16px; }
+        input[type="color"] { height: 45px; padding: 5px; cursor: pointer; }
+        
+        /* 📦 소스코드 구역 */
+        .output-box { margin-top: 30px; position: relative; display: flex; flex-direction: column; }
+        textarea { width: 100%; height: 350px; background: #16161e; color: #9ece6a; border: 1px solid #414868; border-radius: 6px; padding: 15px; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; font-size: 14px; resize: vertical; margin-bottom: 65px; }
+        
+        /* 💛 버튼 정중앙 정렬 디자인 */
+        .copy-btn { 
+            position: absolute; 
+            bottom: 0px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: #e0af68; 
+            color: #1a1b26; 
+            border: none; 
+            padding: 10px 25px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(224, 175, 104, 0.3);
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover { 
+            background: #ff9e64; 
+            box-shadow: 0 2px 12px rgba(255, 158, 100, 0.5);
+            transform: translate(-50%, -1px); 
+        }
+        .copy-btn:active {
+            transform: translate(-50%, 1px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 디스코드 커스텀 봇 생성기</h1>
+    
+    <div class="info-guide">
+        ℹ️ <b>ID 복사 가이드:</b> 디스코드 내 사용자 설정 페이지로 이동 - 좌측에 위치한 메뉴 중 하단에 있는 개발자 탭 클릭 - 개발자 모드를 체크한 뒤 각 채널, 메시지, 역할을 우클릭하여 ID를 복사 및 붙여넣기 해 주세요. 이후 봇 생성을 위한 과정은 <a href="https://docs.google.com/document/d/1m5iMctYcsASR3bwHiWmPhzkN5dWYZDA7FWNucax8IpE/edit?usp=sharing" target="_blank">세팅 가이드 문서</a>를 참조해 주세요.
+    </div>
+    
+    <div class="form-group">
+        <label for="colorPicker">🎨 1. 임베드 컬러</label>
+        <input type="color" id="colorPicker" value="#6243cc" oninput="generateCode()">
+    </div>
+
+    <div class="form-group">
+        <label for="serverID">🏢 2. 디스코드 서버 ID</label>
+        <input type="text" id="serverID" value="1438943590394101863" oninput="generateCode()">
+    </div>
+
+    <div class="form-group">
+        <label for="channelID">📢 3. 뱅온 알림 채널 ID</label>
+        <input type="text" id="channelID" value="1188352218068430928" oninput="generateCode()">
+    </div>
+
+    <div class="form-group">
+        <label for="messageID">🔔 4. 역할 부여용 공지 메시지 ID</label>
+        <input type="text" id="messageID" value="1501995312925901052" oninput="generateCode()">
+    </div>
+
+    <div class="form-group">
+        <label for="roleID">👑 5. 자동으로 부여할 역할 ID</label>
+        <input type="text" id="roleID" value="275813801792634880" oninput="generateCode()">
+    </div>
+
+    <div class="form-group">
+        <label for="streamerID">📺 6. 치지직 개인 UID</label>
+        <input type="text" id="streamerID" value="f8acbd3934d616b54c3ae1b85556049c" oninput="generateCode()">
+    </div>
+
+    <div class="output-box">
+        <label>✨ Python 소스코드</label>
+        <textarea id="codeOutput" readonly></textarea>
+        <button class="copy-btn" onclick="copyCode()">📋 코드 복사</button>
+    </div>
+</div>
+
+<script>
+function generateCode() {
+    const hexColor = document.getElementById('colorPicker').value.replace('#', '0x');
+    const serverID = document.getElementById('serverID').value || '0';
+    const channelID = document.getElementById('channelID').value || '0';
+    const messageID = document.getElementById('messageID').value || '0';
+    const roleID = document.getElementById('roleID').value || '0';
+    const streamerID = document.getElementById('streamerID').value || '스트리머_ID';
+
+    const codeTemplate = `import discord
+from discord.ext import commands, tasks
+import aiohttp
+from flask import Flask
+import os
+
+# =======================================================================
+# ⚙️ [ 웹페이지에서 실시간 가공된 핵심 설정값 모음 ]
+# =======================================================================
+POINT_COLOR = ${hexColor}
+DISCORD_SERVER_ID = ${serverID}
+STREAM_NOTICE_CHANNEL_ID = ${channelID}
+NOTICE_MESSAGE_ID = ${messageID}
+AUTO_ROLE_ID = ${roleID}
+STREAMER_ID = "${streamerID}"
+BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
+
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "봇이 정상적으로 실행되었습니다."
+
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+intents.presences = True 
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f"[로그인 성공] 알림 봇 가동 완료: {bot.user.name}")
+    if not check_live.is_running():
+        check_live.start()
+
+@tasks.loop(minutes=1)
+async def check_live():
+    global is_live
+    url = f"https://api.chzzk.naver.com/service/v2/channels/{STREAMER_ID}/live-detail"
+    headers = {"User-Agent": "Mozilla/5.0"}
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    content = data.get("content")
+                    if not content: return
+                    status = content.get("status") 
+                    if status == "OPEN" and not is_live:
+                        is_live = True
+                        channel = bot.get_channel(STREAM_NOTICE_CHANNEL_ID)
+                        if not channel:
+                            try: channel = await bot.fetch_channel(STREAM_NOTICE_CHANNEL_ID)
+                            except: return
+                        embed = discord.Embed(title=content.get("liveTitle"), url=f"https://chzzk.naver.com/{STREAMER_ID}", color=POINT_COLOR)
+                        embed.set_author(name="🔴 Live On")
+                        raw_img_url = content.get("liveImageUrl")
+                        if raw_img_url:
+                            embed.set_image(url=raw_img_url.replace("{type}", "1080"))
+                        await channel.send(content="@everyone", embed=embed)
+                    elif status != "OPEN":
+                        is_live = False
+    except: pass
+
+@bot.event
+async def on_raw_reaction_add(payload):
+    if payload.message_id == NOTICE_MESSAGE_ID:
+        guild = bot.get_guild(payload.guild_id)
+        role = guild.get_role(AUTO_ROLE_ID)
+        if payload.member.bot or role is None: return
+        await payload.member.add_roles(role)
+        try:
+            embed = discord.Embed(description=f"새로운 '{role.name}' 발견! 어서 와!", color=POINT_COLOR)
+            await payload.member.send(embed=embed)
+        except: pass
+
+if __name__ == "__main__":
+    from threading import Thread
+    def run_server(): app.run(host="0.0.0.0", port=8080)
+    Thread(target=run_server, daemon=True).start()
+    bot.run(BOT_TOKEN)
+`;
+
+    document.getElementById('codeOutput').value = codeTemplate;
+}
+
+function copyCode() {
+    const textarea = document.getElementById('codeOutput');
+    textarea.select();
+    document.execCommand('copy');
+    alert('📋 코드가 클립보드에 복사되었습니다! bot.py 파일에 붙여넣기 하세요.');
+}
+
+generateCode();
+</script>
+
+</body>
+</html>
